@@ -1,0 +1,36 @@
+jobs:
+  - name: backend-api-check
+    plan:
+      - task: call-health-api
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source:
+              repository: curlimages/curl
+          run:
+            path: sh
+            args:
+              - -c
+              - |
+                set -e
+                echo "=== Calling /health API ==="
+                curl -sS http://192.168.1.172:8000/health
+                echo ""
+
+      - task: call-notes-api
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source:
+              repository: curlimages/curl
+          run:
+            path: sh
+            args:
+              - -c
+              - |
+                set -e
+                echo "=== Calling /notes API ==="
+                curl -sS http://192.168.1.172:8000/notes
+                echo ""

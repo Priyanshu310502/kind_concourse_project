@@ -1,0 +1,12 @@
+{
+  "name": "k8s-backend",
+  "version": "1.0.0",
+  "description": "Simple in-memory CRUD API for Kubernetes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
